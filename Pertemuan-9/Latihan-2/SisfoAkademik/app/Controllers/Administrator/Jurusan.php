@@ -105,7 +105,7 @@ class Jurusan extends BaseController
             )->withInput();
         }
 
-        // Flashdata jika berhasil
+        // Flashdata jika berhasil (Versi CI4)
         session()->setFlashdata(
             'pesan',
             'Data Jurusan Berhasil Ditambahkan!'

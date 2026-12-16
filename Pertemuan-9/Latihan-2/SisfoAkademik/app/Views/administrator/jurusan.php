@@ -39,15 +39,9 @@
             $no = 1;
             foreach($jurusan as $jrs) : ?>
             <tr class="">
-                <td class="" width="20px">
-                    <?php echo $no++ ?>
-                </td>
-                <td class="">
-                    <?php echo $jrs->kode_jurusan ?>
-                </td>
-                <td class="">
-                    <?php echo $jrs->nama_jurusan ?>
-                </td>
+                <td class="" width="20px"><?php echo $no++ ?></td>
+                <td class=""><?php echo $jrs->kode_jurusan ?></td>
+                <td class=""><?php echo $jrs->nama_jurusan ?></td>
                 <td class="" width="20px"><?= anchor('administrator/jurusan/update/'.$jrs->id_jurusan,
                     '<div class="btn btn-sm btn-primary">
                         <i class="fa fa-edit"></i>
