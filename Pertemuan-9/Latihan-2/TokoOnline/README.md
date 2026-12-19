@@ -1,374 +1,340 @@
-# TOKO ONLINE
-## Aplikasi E-Commerce Berbasis CodeIgniter 4 dan SB Admin 2
+# Laporan Proyek Toko Online
+## Implementasi CodeIgniter 4 dan Template SB Admin 2
 
-![CodeIgniter](https://img.shields.io/badge/CodeIgniter-4-red)
-![PHP](https://img.shields.io/badge/PHP-8.1%2B-blue)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-4-purple)
-![MySQL](https://img.shields.io/badge/Database-MySQL-orange)
+**Nama:** Ananda Faris Ghazi Ramadhan  
+**Program Studi:** Teknik Informatika  
+**Universitas:** Institut Teknologi Sepuluh Nopember (ITS)  
+**Mata Kuliah:** Pemrograman Berbasis Kerangka Kerja (PBKK)
 
-## 1. Deskripsi Project
+---
 
-Toko Online merupakan aplikasi berbasis web yang dikembangkan menggunakan framework **CodeIgniter 4 (CI4)** dan template dashboard **SB Admin 2**.
+## Daftar Isi
 
-Aplikasi ini dibuat untuk mempermudah proses pengelolaan toko online, mulai dari pengelolaan produk, kategori, stok barang, transaksi pembelian, keranjang belanja, hingga pembuatan invoice penjualan.
+1. [Pendahuluan](#1-pendahuluan)
+2. [Tujuan Proyek](#2-tujuan-proyek)
+3. [Teknologi yang Digunakan](#3-teknologi-yang-digunakan)
+4. [Fitur dan Hak Akses](#4-fitur-dan-hak-akses)
+5. [Arsitektur dan Struktur Proyek](#5-arsitektur-dan-struktur-proyek)
+6. [Perancangan Database](#6-perancangan-database)
+7. [Implementasi Fitur](#7-implementasi-fitur)
+8. [Alur Transaksi](#8-alur-transaksi)
+9. [Routing dan Keamanan](#9-routing-dan-keamanan)
+10. [Instalasi dan Penggunaan](#10-instalasi-dan-penggunaan)
+11. [Pengujian Sistem](#11-pengujian-sistem)
+12. [Keterbatasan dan Pengembangan](#12-keterbatasan-dan-pengembangan)
+13. [Kesimpulan](#13-kesimpulan)
 
-Aplikasi memiliki dua hak akses pengguna, yaitu Admin dan User (Pelanggan).
+## 1. Pendahuluan
 
-Admin bertugas mengelola data produk, kategori, stok, dan transaksi penjualan. Sedangkan pelanggan dapat melihat produk, memasukkan produk ke keranjang, melakukan checkout, dan melihat invoice pembelian.
+Perkembangan teknologi informasi memungkinkan aktivitas jual beli dilakukan secara daring. Pengelolaan produk, persediaan barang, pesanan, dan pencatatan transaksi secara manual dapat menyulitkan administrator ketika jumlah data semakin besar. Oleh karena itu, diperlukan sistem toko online yang mampu mengintegrasikan katalog produk, pengelolaan stok, keranjang belanja, serta invoice penjualan dalam satu aplikasi.
 
-## 2. Tujuan Pengembangan
+Proyek Toko Online merupakan aplikasi berbasis web yang dikembangkan menggunakan framework CodeIgniter 4 dengan arsitektur Model-View-Controller (MVC). Tampilan aplikasi menggunakan template SB Admin 2, sedangkan penyimpanan data menggunakan MySQL/MariaDB. Aplikasi menyediakan akses bagi pelanggan dan administrator dengan fungsi yang berbeda sesuai tanggung jawab masing-masing.
 
-Tujuan pengembangan aplikasi ini adalah:
+## 2. Tujuan Proyek
 
-1. Mempermudah pengelolaan data produk secara digital.
-2. Mempermudah pengelolaan kategori produk.
-3. Mempermudah pengawasan stok barang.
-4. Mempermudah pelanggan melakukan pembelian secara online.
-5. Menyediakan sistem keranjang belanja.
-6. Mengelola transaksi dan invoice penjualan.
-7. Menerapkan sistem autentikasi dan hak akses pengguna.
+- Menerapkan pola arsitektur MVC menggunakan CodeIgniter 4.
+- Mengintegrasikan template SB Admin 2 ke dalam sistem berbasis web.
+- Mengimplementasikan pengelolaan data produk dan kategori.
+- Menyediakan katalog, pencarian, detail produk, keranjang belanja, serta checkout.
+- Mengintegrasikan proses transaksi dengan pengelolaan persediaan dan invoice.
+- Menerapkan autentikasi, registrasi, sesi, dan pembatasan akses berdasarkan role.
+- Menyediakan dokumentasi instalasi serta skenario pengujian fungsional.
 
 ## 3. Teknologi yang Digunakan
 
-| Teknologi | Keterangan |
+| Teknologi | Fungsi |
 |---|---|
-| PHP 8.1+ | Bahasa pemrograman backend |
-| CodeIgniter 4 | Framework aplikasi |
-| MySQL | Database |
-| SB Admin 2 | Template dashboard |
-| Bootstrap 4 | Framework CSS |
-| HTML5 | Struktur halaman web |
-| CSS3 | Desain tampilan |
-| JavaScript | Interaksi halaman |
-| jQuery | Library JavaScript |
-| Font Awesome | Ikon aplikasi |
-| Composer | Dependency management |
+| CodeIgniter 4.6.x | Framework PHP dan arsitektur MVC |
+| PHP 8.1+ | Pemrosesan logika bisnis pada server |
+| MySQL / MariaDB (InnoDB) | Penyimpanan data relasional dan transaksi |
+| SB Admin 2 v4.1.4 | Template antarmuka dashboard dan toko |
+| Bootstrap 4.6 | Komponen dan layout responsif |
+| HTML, CSS, JavaScript | Implementasi antarmuka |
+| Font Awesome | Ikon navigasi dan aksi |
+| jQuery | Dependensi interaksi template |
+| Composer | Manajemen dependensi PHP |
+| XAMPP dan phpMyAdmin | Lingkungan pengembangan serta pengelolaan database |
 
-## 4. Fitur Aplikasi
+Asset template disertakan di `public/assets/` sehingga tidak diperlukan instalasi npm.
 
-### A. Halaman Admin
+## 4. Fitur dan Hak Akses
 
-Admin memiliki akses untuk mengelola seluruh data toko.
+Sistem memiliki dua role: **admin** dan **customer** (pelanggan). Pengunjung yang belum login dapat mengakses katalog dan detail produk, serta login atau registrasi.
 
-Fitur yang tersedia:
+| Fitur | Pengunjung | Pelanggan | Admin |
+|---|:---:|:---:|:---:|
+| Katalog, pencarian, filter kategori | Ya | Ya | Ya |
+| Detail produk | Ya | Ya | Ya |
+| Login | Ya | — | — |
+| Registrasi pelanggan | Ya | — | — |
+| Logout | — | Ya | Ya |
+| Dashboard administrator | — | — | Ya |
+| Input, edit, unggah foto, nonaktifkan produk | — | — | Ya |
+| Pengelolaan kategori | — | — | Ya |
+| Penyesuaian stok dan riwayat stok | — | — | Ya |
+| Tambah, detail, update, hapus item keranjang | — | Ya | — |
+| Checkout COD atau transfer manual | — | Ya | — |
+| Daftar, detail, dan cetak invoice | — | Milik sendiri | Semua |
+| Konfirmasi pembayaran dan pembatalan invoice | — | — | Ya |
 
-- Dashboard admin.
-- Melihat statistik produk.
-- Melihat jumlah pesanan.
-- Melihat jumlah pelanggan.
-- Melihat pendapatan dari pesanan selesai.
-- Mengelola data produk.
-- Mengelola kategori produk.
-- Mengelola stok barang.
-- Melihat daftar pesanan.
-- Melihat detail invoice.
-- Memperbarui status pesanan.
+## 5. Arsitektur dan Struktur Proyek
 
-### B. Manajemen Produk
+### 5.1 Arsitektur MVC
 
-Fitur manajemen produk meliputi:
+- **Model:** Mengelola akses data pengguna, produk, dan kategori melalui database.
+- **View:** Menampilkan halaman katalog, autentikasi, keranjang, dashboard, serta invoice dengan layout SB Admin 2.
+- **Controller:** Menerima request, memvalidasi input, memproses logika bisnis, menggunakan model atau Query Builder, dan mengirim respons.
+- **Filter:** Memeriksa sesi dan role sebelum request memasuki controller yang dilindungi.
 
-- Menampilkan seluruh produk.
-- Menambahkan produk baru.
-- Mengubah informasi produk.
-- Menghapus produk.
-- Mengunggah gambar produk.
-- Mengatur harga produk.
-- Mengatur stok produk.
-- Mengatur kategori produk.
-- Mengaktifkan atau menonaktifkan produk.
+```mermaid
+flowchart LR
+    U[Pengguna / Browser] --> R[Routing CI4]
+    R --> F[Filter akses dan CSRF]
+    F --> C[Controller]
+    C --> M[Model / Query Builder]
+    M <--> D[(MySQL / MariaDB)]
+    C --> V[View SB Admin 2]
+    V --> U
+```
 
-### C. Manajemen Kategori
-
-Fitur kategori meliputi:
-
-- Menampilkan kategori produk.
-- Menambahkan kategori.
-- Menghapus kategori.
-- Mengelompokkan produk berdasarkan kategori.
-
-### D. Halaman Pelanggan
-
-Pelanggan dapat menggunakan fitur:
-
-- Registrasi akun.
-- Login dan logout.
-- Melihat daftar produk.
-- Melihat detail produk.
-- Mencari produk.
-- Melihat kategori produk.
-- Menambahkan produk ke keranjang.
-- Mengubah jumlah produk di keranjang.
-- Menghapus produk dari keranjang.
-- Melakukan checkout.
-- Melihat invoice pembelian.
-- Melihat detail transaksi.
-
-### E. Keranjang Belanja
-
-Keranjang belanja digunakan untuk menyimpan produk yang akan dibeli pelanggan.
-
-Fitur keranjang:
-
-- Menambahkan produk.
-- Melihat daftar produk.
-- Mengubah jumlah pembelian.
-- Menghitung subtotal produk.
-- Menghitung total belanja.
-- Menghapus produk dari keranjang.
-- Melanjutkan ke halaman checkout.
-
-### F. Checkout dan Pembayaran
-
-Proses checkout meliputi:
-
-1. Pelanggan mengisi nama penerima.
-2. Pelanggan mengisi email.
-3. Pelanggan mengisi nomor telepon.
-4. Pelanggan mengisi alamat pengiriman.
-5. Pelanggan memilih metode pembayaran.
-6. Sistem memvalidasi ketersediaan stok.
-7. Sistem menyimpan transaksi.
-8. Sistem mengurangi stok produk.
-9. Sistem membuat nomor invoice.
-
-Metode pembayaran yang tersedia pada versi starter:
-
-- Transfer Bank (simulasi).
-- Cash on Delivery (COD).
-
-**Catatan:** Aplikasi belum terhubung dengan payment gateway.
-
-### G. Invoice Penjualan
-
-Fitur invoice meliputi:
-
-- Membuat nomor invoice otomatis.
-- Menampilkan daftar transaksi.
-- Menampilkan detail produk yang dibeli.
-- Menampilkan jumlah produk.
-- Menampilkan harga produk.
-- Menampilkan subtotal.
-- Menampilkan total transaksi.
-- Menampilkan status pesanan.
-- Mencetak invoice melalui browser.
-
-## 5. Hak Akses Pengguna
-
-### Admin
-
-Admin mempunyai hak akses untuk:
-
-- Mengakses dashboard admin.
-- Mengelola produk.
-- Mengelola kategori.
-- Mengelola stok barang.
-- Melihat seluruh transaksi.
-- Melihat detail invoice.
-- Mengubah status pesanan.
-
-### User / Pelanggan
-
-Pelanggan mempunyai hak akses untuk:
-
-- Registrasi akun.
-- Login dan logout.
-- Melihat produk.
-- Melihat detail produk.
-- Mengelola keranjang belanja.
-- Melakukan checkout.
-- Melihat invoice miliknya sendiri.
-
-## 6. Struktur Database
-
-Database yang digunakan bernama:
-
-` toko_online `
-
-Database memiliki lima tabel utama.
-
-### 1. Tabel users
-
-Digunakan untuk menyimpan informasi akun admin dan pelanggan.
-
-| Field | Tipe Data |
-|---|---|
-| id | INT |
-| name | VARCHAR(120) |
-| email | VARCHAR(160) |
-| password | VARCHAR(255) |
-| role | VARCHAR(20) |
-| address | TEXT |
-| phone | VARCHAR(30) |
-| created_at | DATETIME |
-| updated_at | DATETIME |
-
-### 2. Tabel categories
-
-Digunakan untuk menyimpan kategori produk.
-
-| Field | Tipe Data |
-|---|---|
-| id | INT |
-| name | VARCHAR(120) |
-| slug | VARCHAR(140) |
-| description | TEXT |
-| created_at | DATETIME |
-| updated_at | DATETIME |
-
-### 3. Tabel products
-
-Digunakan untuk menyimpan informasi produk dan stok.
-
-| Field | Tipe Data |
-|---|---|
-| id | INT |
-| category_id | INT |
-| name | VARCHAR(180) |
-| slug | VARCHAR(200) |
-| description | TEXT |
-| price | DECIMAL(14,2) |
-| stock | INT |
-| image | VARCHAR(255) |
-| is_active | TINYINT |
-| created_at | DATETIME |
-| updated_at | DATETIME |
-
-### 4. Tabel orders
-
-Digunakan untuk menyimpan transaksi pembelian.
-
-| Field | Tipe Data |
-|---|---|
-| id | INT |
-| invoice_no | VARCHAR(40) |
-| user_id | INT |
-| customer_name | VARCHAR(120) |
-| email | VARCHAR(160) |
-| phone | VARCHAR(30) |
-| address | TEXT |
-| total | DECIMAL(14,2) |
-| status | VARCHAR(30) |
-| payment_method | VARCHAR(40) |
-| notes | TEXT |
-| created_at | DATETIME |
-| updated_at | DATETIME |
-
-### 5. Tabel order_items
-
-Digunakan untuk menyimpan detail barang pada setiap transaksi.
-
-| Field | Tipe Data |
-|---|---|
-| id | INT |
-| order_id | INT |
-| product_id | INT |
-| product_name | VARCHAR(180) |
-| price | DECIMAL(14,2) |
-| qty | INT |
-| subtotal | DECIMAL(14,2) |
-
-## 7. Relasi Database
-
-Relasi antar tabel:
-
-- `users` memiliki relasi one-to-many dengan `orders`.
-- `categories` memiliki relasi one-to-many dengan `products`.
-- `orders` memiliki relasi one-to-many dengan `order_items`.
-- `products` memiliki relasi one-to-many dengan `order_items`.
-
-## 8. Struktur Folder Project
+### 5.2 Struktur direktori utama
 
 ```text
-toko-online/
-│
+TokoOnline_CI4/
 ├── app/
+│   ├── Commands/
+│   │   └── CreateAdmin.php
 │   ├── Config/
 │   │   ├── Routes.php
-│   │   └── Filters.php
-│   │
+│   │   ├── Database.php
+│   │   ├── Filters.php
+│   │   └── Security.php
 │   ├── Controllers/
-│   │   ├── Admin/
-│   │   │   ├── Dashboard.php
-│   │   │   ├── Products.php
-│   │   │   ├── Categories.php
-│   │   │   └── Orders.php
-│   │   │
+│   │   ├── BaseController.php
 │   │   ├── Auth.php
 │   │   ├── Shop.php
 │   │   ├── Cart.php
-│   │   ├── Checkout.php
-│   │   └── Orders.php
-│   │
-│   ├── Database/
-│   │   ├── Migrations/
-│   │   └── Seeds/
-│   │
-│   ├── Filters/
+│   │   ├── Admin.php
+│   │   └── Invoices.php
 │   ├── Models/
+│   │   ├── UserModel.php
+│   │   ├── ProductModel.php
+│   │   └── CategoryModel.php
+│   ├── Filters/
+│   │   ├── AdminFilter.php
+│   │   └── CustomerFilter.php
+│   ├── Helpers/
+│   │   └── toko_helper.php
 │   └── Views/
-│       ├── admin/
-│       ├── auth/
-│       ├── cart/
-│       ├── checkout/
 │       ├── layouts/
-│       ├── orders/
-│       └── shop/
-│
+│       ├── auth/
+│       ├── shop/
+│       ├── admin/
+│       └── invoices/
+├── database/
+│   ├── toko_online.sql
+│   └── akun_demo_opsional.sql
 ├── public/
-│   └── uploads/
-│       └── products/
-│
+│   ├── assets/
+│   ├── uploads/
+│   └── index.php
 ├── writable/
-├── vendor/
-├── .env
+├── .env.example
 ├── composer.json
+├── README.md
+├── TESTING.md
 └── spark
 ```
 
-## 9. Instalasi dan Konfigurasi
+### 5.3 Controller utama
 
-### Persyaratan
+| Controller | Tanggung jawab |
+|---|---|
+| `Auth.php` | Login, registrasi, verifikasi password, sesi dan logout |
+| `Shop.php` | Katalog, filter kategori, pencarian dan detail produk |
+| `Cart.php` | Pengelolaan keranjang, validasi stok, checkout dan pembuatan invoice |
+| `Admin.php` | Dashboard, input dan update produk, kategori serta penyesuaian stok |
+| `Invoices.php` | Daftar dan detail invoice, konfirmasi pembayaran dan pembatalan |
+| `BaseController.php` | Konfigurasi dasar controller dan pemuatan helper |
 
-Pastikan perangkat sudah memiliki:
+## 6. Perancangan Database
 
-- PHP versi 8.1 atau lebih baru.
-- Composer.
-- MySQL atau MariaDB.
-- Apache atau server lokal XAMPP.
-- Browser.
+Database menggunakan nama `toko_online` dengan enam tabel utama.
 
-### Langkah 1: Membuat Project CI4
+| Tabel | Kolom penting | Fungsi |
+|---|---|---|
+| `users` | id, name, email, password, role, created_at | Menyimpan akun dan hak akses |
+| `categories` | id, name | Menyimpan kategori produk |
+| `products` | id, category_id, name, description, price, stock, image, active | Menyimpan informasi produk dan stok |
+| `invoices` | id, code, user_id, customer_name, recipient, address, phone, payment_method, status, total, created_at, paid_at | Menyimpan identitas transaksi dan pembayaran |
+| `invoice_items` | id, invoice_id, product_id, product_name, unit_price, quantity, subtotal | Menyimpan rincian barang pada invoice |
+| `stock_movements` | id, product_id, delta, reason, created_at | Mencatat perubahan stok barang |
 
-Jalankan perintah:
+### 6.1 Entity Relationship Diagram (ERD)
 
-```bash
-composer create-project codeigniter4/appstarter toko-online
+```mermaid
+erDiagram
+    USERS ||--o{ INVOICES : membuat
+    CATEGORIES ||--o{ PRODUCTS : mengelompokkan
+    INVOICES ||--o{ INVOICE_ITEMS : memuat
+    PRODUCTS ||--o{ INVOICE_ITEMS : tercatat
+    PRODUCTS ||--o{ STOCK_MOVEMENTS : memiliki
 ```
 
-### Langkah 2: Memasukkan Source Code
+Relasi menggunakan foreign key untuk menjaga integritas data. Produk dapat dinonaktifkan tanpa dihapus dari database agar referensi invoice sebelumnya tetap tersedia. Keranjang sementara disimpan dalam session, sehingga tidak memiliki tabel tersendiri.
 
-Ekstrak source code aplikasi dan gabungkan folder `app` ke dalam folder project CodeIgniter 4.
+Invoice menyimpan salinan nama dan harga produk pada waktu transaksi. Dengan demikian, pergantian harga atau nama produk berikutnya tidak mengubah riwayat penjualan.
 
-Pastikan file aplikasi masuk ke direktori yang benar.
+## 7. Implementasi Fitur
 
-### Langkah 3: Membuat Database
+### 7.1 Katalog dan Detail Produk
 
-Buat database MySQL dengan nama:
+Halaman utama menampilkan produk aktif, harga, kategori, dan jumlah stok. Pengguna dapat mencari produk melalui kata kunci atau memilih kategori pada sidebar. Halaman detail menampilkan informasi produk secara lebih lengkap, termasuk deskripsi, foto apabila tersedia, dan pilihan jumlah yang akan dibeli.
 
-```sql
-CREATE DATABASE toko_online
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_general_ci;
+### 7.2 Login, Registrasi, dan Logout
+
+Pada registrasi, pelanggan memasukkan nama, email, password, dan konfirmasi password. Sistem memvalidasi input serta menolak email yang telah digunakan. Password disimpan dalam bentuk hash. Setiap registrasi publik memperoleh role customer.
+
+Login memeriksa kecocokan email dan password. Jika berhasil, sistem menyimpan identitas dan role pengguna dalam session. Administrator diarahkan ke dashboard admin, sedangkan pelanggan diarahkan ke katalog. Logout menghancurkan session pengguna.
+
+### 7.3 Dashboard Administrator
+
+Dashboard menyajikan informasi mengenai jumlah produk aktif, produk dengan stok menipis (maksimal lima unit), jumlah invoice pending, pendapatan dari invoice lunas, dan invoice terbaru. Menu navigasi menyediakan akses ke pengelolaan data produk, kategori, stok, serta invoice penjualan.
+
+### 7.4 Pengelolaan Produk
+
+Administrator dapat menambah produk dengan nama, kategori, harga, deskripsi, stok awal, dan foto. Data produk dapat diperbarui melalui halaman edit. Foto produk menerima format JPG, PNG, dan WEBP dengan ukuran maksimal 2 MB.
+
+Penghapusan produk dari katalog dilakukan melalui status nonaktif, bukan penghapusan fisik, agar data historis transaksi tetap terjaga.
+
+### 7.5 Pengelolaan Kategori
+
+Administrator dapat menambahkan, memperbarui, dan menghapus kategori yang tidak sedang digunakan produk. Kategori membantu pelanggan menemukan produk melalui filter katalog.
+
+Kategori awal terdiri dari Elektronik, Pakaian Pria, Pakaian Wanita, Pakaian Anak-anak, dan Peralatan Olahraga.
+
+### 7.6 Keranjang Belanja
+
+Pelanggan dapat menambahkan produk, menentukan jumlah, melihat detail item, memperbarui kuantitas, serta menghapus item dari keranjang. Sistem memeriksa stok yang tersedia sebelum menyimpan perubahan jumlah.
+
+Rumus perhitungan:
+
+```text
+Subtotal = Harga Satuan × Jumlah Barang
+Total Belanja = Jumlah Seluruh Subtotal
 ```
 
-### Langkah 4: Konfigurasi Database
+### 7.7 Checkout dan Pembayaran
 
-Buka file `.env` dan atur konfigurasi:
+Pelanggan mengisi nama penerima, nomor telepon, alamat pengiriman, serta memilih metode COD atau transfer manual. Sistem memvalidasi data pengiriman dan menghitung ulang harga berdasarkan database. Setelah stok divalidasi, sistem mengurangi stok, mencatat pergerakan stok, dan membuat invoice berstatus pending dalam satu transaksi database.
+
+Pembayaran bersifat simulasi/manual. Administrator menandai invoice lunas setelah pembayaran dikonfirmasi. Aplikasi tidak memproses dana atau melakukan transfer otomatis.
+
+### 7.8 Invoice Penjualan
+
+Invoice memuat kode transaksi, data pelanggan, rincian pengiriman, daftar barang, jumlah, harga satuan, subtotal, total, metode pembayaran, dan status. Pelanggan hanya dapat melihat invoice miliknya sendiri, sedangkan administrator dapat memeriksa seluruh invoice.
+
+| Status | Keterangan |
+|---|---|
+| `pending` | Pesanan dibuat dan menunggu konfirmasi pembayaran |
+| `paid` | Pembayaran telah dikonfirmasi administrator |
+| `cancelled` | Pesanan pending dibatalkan dan stok barang dikembalikan |
+
+Invoice dapat dicetak melalui fitur print browser.
+
+### 7.9 Pengelolaan Stok
+
+Administrator dapat menambah atau mengurangi stok dengan memasukkan nilai penyesuaian positif atau negatif serta alasannya. Sistem menolak perubahan yang menyebabkan stok di bawah nol atau melampaui batas yang ditentukan.
+
+Setiap penyesuaian, pengurangan akibat checkout, serta pengembalian stok akibat pembatalan pesanan dicatat dalam tabel `stock_movements`.
+
+## 8. Alur Transaksi
+
+```mermaid
+flowchart TD
+    A[Login pelanggan] --> B[Pilih produk]
+    B --> C[Masukkan ke keranjang]
+    C --> D[Periksa dan checkout]
+    D --> E{Stok mencukupi?}
+    E -->|Tidak| C
+    E -->|Ya| F[Kurangi stok dan buat invoice pending]
+    F --> G{Tindakan administrator}
+    G -->|Konfirmasi pembayaran| H[Invoice lunas]
+    G -->|Batalkan pesanan pending| I[Kembalikan stok]
+    I --> J[Invoice dibatalkan]
+```
+
+Sebagai ilustrasi, produk dengan harga Rp100.000 dan stok 10 dibeli sebanyak 3 unit. Total invoice menjadi Rp300.000 dan stok berkurang menjadi 7 setelah checkout berhasil. Jika administrator mengonfirmasi pembayaran, stok tetap 7. Jika invoice pending dibatalkan, stok kembali menjadi 10.
+
+## 9. Routing dan Keamanan
+
+### 9.1 Routing utama
+
+| Method | URL | Fungsi |
+|---|---|---|
+| GET | `/` | Katalog produk |
+| GET | `/produk/{id}` | Detail produk |
+| GET/POST | `/login` | Form dan proses login |
+| GET/POST | `/register` | Form dan proses registrasi |
+| POST | `/logout` | Logout |
+| GET | `/keranjang` | Daftar keranjang |
+| GET | `/keranjang/detail/{id}` | Inspect item keranjang |
+| POST | `/keranjang/tambah/{id}` | Tambah barang |
+| POST | `/keranjang/update/{id}` | Ubah jumlah |
+| POST | `/keranjang/hapus/{id}` | Hapus item |
+| GET/POST | `/checkout` | Form dan proses checkout |
+| GET | `/invoice/{id}` | Detail invoice pelanggan |
+| GET | `/admin` | Dashboard admin |
+| GET | `/admin/produk` | Daftar produk |
+| GET/POST | `/admin/produk/tambah` | Form dan simpan produk |
+| GET/POST | `/admin/produk/edit/{id}` | Form dan update produk |
+| POST | `/admin/produk/status/{id}` | Ubah status produk |
+| GET | `/admin/kategori` | Pengelolaan kategori |
+| GET | `/admin/stok` | Informasi dan riwayat stok |
+| POST | `/admin/stok/{id}` | Penyesuaian stok |
+| GET | `/admin/invoice/{id}` | Detail invoice penjualan |
+| POST | `/admin/invoice/{id}/bayar` | Konfirmasi pembayaran |
+| POST | `/admin/invoice/{id}/batal` | Batalkan invoice pending |
+
+### 9.2 Keamanan sistem
+
+- Password hashing dengan `password_hash()` dan verifikasi dengan `password_verify()`.
+- Regenerasi session ID ketika login.
+- Pembatasan akses menggunakan AdminFilter dan CustomerFilter.
+- Proteksi CSRF pada request yang mengubah data serta penggunaan metode POST.
+- Validasi input, file unggahan, dan escaping keluaran.
+- Pemeriksaan kepemilikan invoice pelanggan berdasarkan ID pengguna.
+- Transaksi dan penguncian baris database pada checkout untuk mengurangi risiko penjualan melebihi stok.
+- Penyimpanan konfigurasi database di file `.env` yang tidak diunggah ke repository.
+
+Mekanisme ini merupakan keamanan dasar aplikasi latihan, bukan jaminan keamanan produksi.
+
+## 10. Instalasi dan Penggunaan
+
+### 10.1 Persiapan
+
+Siapkan PHP 8.1 atau lebih baru, Composer, MySQL/MariaDB, serta XAMPP apabila menggunakan Windows. Pastikan ekstensi PHP intl, mbstring, mysqli, dan fileinfo aktif.
+
+Ekstrak paket proyek, buka folder `TokoOnline_CI4` dengan VS Code, kemudian jalankan:
+
+```powershell
+composer install --no-dev
+Copy-Item .env.example .env
+```
+
+### 10.2 Import database
+
+1. Aktifkan Apache dan MySQL di XAMPP.
+2. Buka http://localhost/phpmyadmin.
+3. Import `database/toko_online.sql`.
+4. Import `database/akun_demo_opsional.sql` apabila ingin menguji akun demo.
+
+Sesuaikan file `.env`:
 
 ```ini
 CI_ENVIRONMENT = development
-
+app.baseURL = 'http://localhost:8080/'
+app.indexPage = ''
 database.default.hostname = localhost
 database.default.database = toko_online
 database.default.username = root
@@ -377,125 +343,98 @@ database.default.DBDriver = MySQLi
 database.default.port = 3306
 ```
 
-Sesuaikan username dan password dengan konfigurasi MySQL masing-masing.
+### 10.3 Menjalankan aplikasi
 
-### Langkah 5: Menjalankan Migration
-
-Jalankan:
-
-```bash
-php spark migrate
-```
-
-Perintah ini akan membuat tabel database secara otomatis.
-
-### Langkah 6: Menambahkan Data Demo
-
-Jalankan:
-
-```bash
-php spark db:seed DemoSeeder
-```
-
-Data demo akan berisi akun admin, akun pelanggan, kategori, dan beberapa produk contoh.
-
-### Langkah 7: Menjalankan Aplikasi
-
-Jalankan:
-
-```bash
+```powershell
 php spark serve
 ```
 
-Buka browser:
+Akses http://localhost:8080/ atau http://localhost:8080/admin setelah login administrator.
 
-```text
-http://localhost:8080
+### 10.4 Akun demo
+
+| Role | Email | Password |
+|---|---|---|
+| Administrator | admin@toko.test | Admin123! |
+| Pelanggan | user@toko.test | User123! |
+
+Akun tersebut hanya diperuntukkan bagi demo lokal dan tersedia setelah import SQL opsional. Admin baru juga dapat dibuat melalui `php spark toko:admin admin@toko.test` pada database yang belum memiliki email tersebut. Jangan gunakan kredensial demo pada produksi.
+
+### 10.5 Publikasi ke GitHub
+
+Setelah pengujian lokal, buka terminal pada folder proyek:
+
+```powershell
+git init
+git add .
+git commit -m "Implementasi toko online CodeIgniter 4"
+git branch -M main
+git remote add origin https://github.com/USERNAME/NAMA-REPOSITORY.git
+git push -u origin main
 ```
 
-## 10. Akun Login Demo
+Ganti URL dengan repository milik sendiri. Jika repository sudah memiliki remote, periksa dengan `git remote -v` sebelum mengubahnya. Pastikan `.env`, folder dependensi `vendor/` root, file session/log, dan unggahan pribadi tidak ikut terunggah. Asset SB Admin 2 dalam `public/assets/` tetap diperlukan.
 
-### Admin
+## 11. Pengujian Sistem
 
-| Informasi | Data |
+Pengujian yang direncanakan menggunakan metode black-box, dengan memeriksa kesesuaian hasil dari setiap input dan aksi pengguna.
+
+### 11.1 Pemeriksaan yang sudah dilakukan
+
+| Pemeriksaan | Hasil |
 |---|---|
-| Email | admin@toko.test |
-| Password | password |
-| Role | Admin |
+| Lint PHP terhadap 84 file di app dan public | Lolos pemeriksaan sintaks |
+| Pemeriksaan referensi route, controller, dan view | Referensi ditemukan |
+| Verifikasi hash password akun demo | Kedua hash sesuai password demo |
 
-### Pelanggan
+### 11.2 Skenario pengujian fungsional
 
-| Informasi | Data |
-|---|---|
-| Email | user@toko.test |
-| Password | password |
-| Role | User |
+| No. | Skenario | Hasil yang diharapkan | Status |
+|---:|---|---|---|
+| 1 | Buka katalog dan filter kategori | Produk sesuai kategori tampil | Belum diuji runtime |
+| 2 | Buka detail produk | Data produk tampil benar | Belum diuji runtime |
+| 3 | Registrasi pelanggan baru dan email duplikat | Akun baru tersimpan; duplikat ditolak | Belum diuji runtime |
+| 4 | Login dengan password benar/salah | Login valid berhasil; password salah ditolak | Belum diuji runtime |
+| 5 | Pelanggan membuka halaman admin | Akses ditolak (403) | Belum diuji runtime |
+| 6 | Tambah, update, inspect dan hapus item keranjang | Isi keranjang serta subtotal sesuai | Belum diuji runtime |
+| 7 | Tambah barang melebihi stok | Jumlah ditolak | Belum diuji runtime |
+| 8 | Checkout dengan stok cukup | Invoice pending dibuat, stok berkurang, keranjang kosong | Belum diuji runtime |
+| 9 | Pelanggan mengakses invoice milik akun lain | Akses ditolak (404) | Belum diuji runtime |
+| 10 | Admin menambah dan mengedit produk | Perubahan tampil pada katalog | Belum diuji runtime |
+| 11 | Admin menonaktifkan produk | Produk tersembunyi, riwayat invoice tetap tersedia | Belum diuji runtime |
+| 12 | Admin mengelola kategori | Perubahan kategori tersimpan sesuai aturan relasi | Belum diuji runtime |
+| 13 | Admin menambah/mengurangi stok | Stok dan riwayat perubahan diperbarui | Belum diuji runtime |
+| 14 | Mengurangi stok melewati nol | Perubahan ditolak | Belum diuji runtime |
+| 15 | Admin mengonfirmasi pembayaran | Invoice menjadi lunas tanpa mengurangi stok lagi | Belum diuji runtime |
+| 16 | Admin membatalkan invoice pending | Status dibatalkan dan stok kembali tepat satu kali | Belum diuji runtime |
+| 17 | Membatalkan invoice lunas | Aksi ditolak | Belum diuji runtime |
+| 18 | Cetak invoice | Invoice ditampilkan pada dialog cetak | Belum diuji runtime |
+| 19 | Logout dan mengakses halaman terlindungi | Pengguna diarahkan untuk login kembali | Belum diuji runtime |
+| 20 | POST tanpa token CSRF | Request ditolak | Belum diuji runtime |
+| 21 | Dua pelanggan checkout stok terakhir | Hanya transaksi dengan stok mencukupi yang berhasil | Belum diuji runtime |
+| 22 | Unggah file PHP sebagai foto | File ditolak | Belum diuji runtime |
 
-Disarankan untuk mengganti password demo sebelum aplikasi digunakan secara nyata.
+Checklist yang lebih terperinci tersedia pada `TESTING.md` dalam paket proyek. Pemeriksaan sintaks tidak membuktikan bahwa seluruh fitur bekerja ketika aplikasi dijalankan. Pengujian integrasi database dan browser masih harus dilakukan pada instalasi lokal.
 
-## 11. Alur Penggunaan Aplikasi
+## 12. Keterbatasan dan Pengembangan
 
-### Alur Admin
+- Pembayaran masih berupa COD dan transfer manual; belum terintegrasi dengan payment gateway seperti Midtrans.
+- Belum tersedia fitur pelacakan pengiriman, perhitungan ongkir, atau pajak.
+- Keranjang disimpan dalam session, bukan database permanen.
+- Belum tersedia reset password dan verifikasi email.
+- Invoice yang sudah lunas belum mendukung refund.
+- Penggunaan produksi memerlukan HTTPS, pengaturan sesi dan rate limiting tambahan, backup database, audit keamanan, serta pengujian transaksi dan integrasi yang menyeluruh.
 
-1. Admin melakukan login.
-2. Admin masuk ke dashboard.
-3. Admin mengelola kategori produk.
-4. Admin menambahkan produk.
-5. Admin mengatur harga dan stok.
-6. Admin memantau transaksi pelanggan.
-7. Admin melihat detail invoice.
-8. Admin memperbarui status pesanan.
+## 13. Kesimpulan
 
-### Alur Pelanggan
+Proyek Toko Online mengimplementasikan aplikasi perdagangan elektronik sederhana dengan memanfaatkan framework CodeIgniter 4, template SB Admin 2, dan database MySQL/MariaDB. Sistem mengintegrasikan pengelolaan produk, kategori, stok, autentikasi, keranjang belanja, checkout, dan invoice melalui pemisahan akses administrator dan pelanggan.
 
-1. Pelanggan melakukan registrasi.
-2. Pelanggan login ke aplikasi.
-3. Pelanggan melihat daftar produk.
-4. Pelanggan memilih produk.
-5. Pelanggan memasukkan produk ke keranjang.
-6. Pelanggan mengatur jumlah pembelian.
-7. Pelanggan melakukan checkout.
-8. Sistem membuat transaksi dan invoice.
-9. Pelanggan melihat detail invoice.
+Penerapan arsitektur MVC membantu memisahkan tanggung jawab antara pengelolaan data, logika aplikasi, dan antarmuka. Transaksi database serta pencatatan riwayat stok dirancang untuk menjaga konsistensi pesanan dan persediaan. Dengan pengujian runtime lebih lanjut, proyek dapat menjadi dasar pengembangan sistem toko online yang lebih lengkap.
 
-## 12. Keamanan Aplikasi
+## Referensi
 
-Fitur keamanan yang diterapkan pada starter aplikasi:
-
-- Password disimpan menggunakan `password_hash()`.
-- Password diverifikasi menggunakan `password_verify()`.
-- Session digunakan untuk autentikasi.
-- Filter digunakan untuk membatasi halaman admin.
-- CSRF protection diaktifkan.
-- Validasi input menggunakan fitur validasi CodeIgniter 4.
-- Penggunaan `esc()` untuk menampilkan data dinamis pada view.
-
-## 13. Pengembangan Selanjutnya
-
-Fitur yang dapat dikembangkan pada versi berikutnya:
-
-- Integrasi payment gateway.
-- Upload bukti pembayaran.
-- Konfirmasi pembayaran oleh admin.
-- Riwayat perubahan stok.
-- Laporan penjualan harian, bulanan, dan tahunan.
-- Cetak invoice PDF.
-- Manajemen profil pelanggan.
-- Pengiriman email notifikasi transaksi.
-- Integrasi layanan pengiriman.
-- Pengelolaan diskon dan voucher.
-
-## 14. Kesimpulan
-
-Aplikasi Toko Online berbasis CodeIgniter 4 dan SB Admin 2 merupakan sistem informasi penjualan berbasis web yang menyediakan pengelolaan produk, kategori, stok barang, keranjang belanja, checkout, dan invoice penjualan.
-
-Dengan adanya aplikasi ini, proses pengelolaan toko dan transaksi pembelian dapat dilakukan secara lebih terstruktur melalui sistem berbasis web.
-
----
-
-**Project:** Toko Online  
-**Framework:** CodeIgniter 4  
-**Template:** SB Admin 2  
-**Database:** MySQL  
-**Bahasa:** PHP, HTML, CSS, JavaScript
-
+- [Dokumentasi CodeIgniter 4](https://codeigniter4.github.io/userguide/)
+- [SB Admin 2 — Start Bootstrap (v4.1.4)](https://github.com/StartBootstrap/startbootstrap-sb-admin-2/tree/v4.1.4)
+- [Dokumentasi Bootstrap 4](https://getbootstrap.com/docs/4.6/)
+- [Composer](https://getcomposer.org/)
+- [Dokumentasi MySQL](https://dev.mysql.com/doc/)
