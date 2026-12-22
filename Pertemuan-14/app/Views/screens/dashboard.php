@@ -1,0 +1,1 @@
+<h1>Dashboard admin</h1><div class="grid"><?php foreach($summary as $name=>$count): ?><div class="card"><small><?= $e($name) ?></small><div class="stats"><?= $e($count) ?></div></div><?php endforeach ?></div><h2 class="section-gap">Pemesanan terbaru</h2><?= view('screens/booking_table',compact('rows','admin','e','url','dt','money','statusBadge'),['saveData'=>false]) ?>

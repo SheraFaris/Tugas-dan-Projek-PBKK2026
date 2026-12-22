@@ -1,0 +1,3 @@
+<h1><?= $e($title) ?></h1>
+<?php if($admin): ?><form class="search card" method="get" action="<?= $e($url('admin/bookings')) ?>"><label>Pencarian<input name="q" value="<?= $e($search??'') ?>" placeholder="Kode atau nama"></label><label>Status<select name="status"><option value="">Semua status</option><?php foreach($labels as $key=>$label): ?><option value="<?= $e($key) ?>" <?= ($status??'')===$key?'selected':'' ?>><?= $e($label) ?></option><?php endforeach ?></select></label><button>Cari</button></form><?php else: ?><p><a class="btn" href="<?= $e($url()) ?>">Pesan perjalanan baru</a></p><?php endif ?>
+<?= view('screens/booking_table',compact('rows','admin','e','url','dt','money','statusBadge'),['saveData'=>false]) ?>

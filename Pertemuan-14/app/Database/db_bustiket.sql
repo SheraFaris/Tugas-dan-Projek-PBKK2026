@@ -1,0 +1,21 @@
+CREATE DATABASE IF NOT EXISTS db_bustiket CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE db_bustiket;
+CREATE TABLE users (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(190) NOT NULL UNIQUE,
+ phone VARCHAR(30) NOT NULL DEFAULT '', password VARCHAR(255) NOT NULL, role ENUM('customer','admin') NOT NULL DEFAULT 'customer',
+ active TINYINT NOT NULL DEFAULT 1, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE buses (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, plate VARCHAR(30) NOT NULL UNIQUE, capacity INT UNSIGNED NOT NULL, description TEXT NOT NULL) ENGINE=InnoDB;
+CREATE TABLE routes (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, origin VARCHAR(100) NOT NULL, destination VARCHAR(100) NOT NULL, description TEXT NOT NULL) ENGINE=InnoDB;
+CREATE TABLE schedules (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,bus_id INT UNSIGNED NOT NULL,route_id INT UNSIGNED NOT NULL,departure DATETIME NOT NULL,arrival DATETIME NOT NULL,price DECIMAL(12,0) UNSIGNED NOT NULL,active TINYINT NOT NULL DEFAULT 1,FOREIGN KEY(bus_id) REFERENCES buses(id),FOREIGN KEY(route_id) REFERENCES routes(id)) ENGINE=InnoDB;
+CREATE TABLE banks (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, bank_name VARCHAR(100) NOT NULL, account_name VARCHAR(100) NOT NULL, account_number VARCHAR(50) NOT NULL,active TINYINT NOT NULL DEFAULT 1) ENGINE=InnoDB;
+CREATE TABLE bookings (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, code VARCHAR(32) NOT NULL UNIQUE,user_id INT UNSIGNED NOT NULL,schedule_id INT UNSIGNED NOT NULL,bank_id INT UNSIGNED NOT NULL,
+ passenger VARCHAR(100) NOT NULL, phone VARCHAR(30) NOT NULL, identity_number VARCHAR(50) NOT NULL, seats VARCHAR(255) NOT NULL, total DECIMAL(14,0) UNSIGNED NOT NULL,
+ status ENUM('pending','review','paid','rejected','cancelled') NOT NULL DEFAULT 'pending',created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ paid_at DATETIME NULL,FOREIGN KEY(user_id) REFERENCES users(id),FOREIGN KEY(schedule_id) REFERENCES schedules(id),FOREIGN KEY(bank_id) REFERENCES banks(id)) ENGINE=InnoDB;
+CREATE TABLE reserved_seats (schedule_id INT UNSIGNED NOT NULL,seat INT UNSIGNED NOT NULL,booking_id INT UNSIGNED NOT NULL,PRIMARY KEY(schedule_id,seat),FOREIGN KEY(schedule_id) REFERENCES schedules(id),FOREIGN KEY(booking_id) REFERENCES bookings(id)) ENGINE=InnoDB;
+CREATE TABLE payments (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,booking_id INT UNSIGNED NOT NULL,sender VARCHAR(100) NOT NULL,bank_name VARCHAR(100) NOT NULL,account_number VARCHAR(50) NOT NULL,proof VARCHAR(255) NOT NULL, status ENUM('review','paid','rejected','cancelled') NOT NULL DEFAULT 'review',created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(booking_id) REFERENCES bookings(id)) ENGINE=InnoDB;
+INSERT INTO buses(name,plate,capacity,description) VALUES ('Arunika Executive','L 1234 DEMO',32,'AC, reclining seat, bagasi'),('Lintas Nusantara','L 5678 DEMO',40,'AC dan bagasi');
+INSERT INTO routes(origin,destination,description) VALUES ('Surabaya','Malang','Terminal Purabaya - Arjosari'),('Surabaya','Yogyakarta','Terminal Purabaya - Giwangan');
+INSERT INTO schedules(bus_id,route_id,departure,arrival,price) VALUES (1,1,TIMESTAMP(DATE_ADD(CURDATE(),INTERVAL 1 DAY),'08:00:00'),TIMESTAMP(DATE_ADD(CURDATE(),INTERVAL 1 DAY),'10:30:00'),85000),(2,2,TIMESTAMP(DATE_ADD(CURDATE(),INTERVAL 2 DAY),'09:00:00'),TIMESTAMP(DATE_ADD(CURDATE(),INTERVAL 2 DAY),'16:00:00'),175000);
+INSERT INTO banks(bank_name,account_name,account_number) VALUES ('Bank Demo (bukan rekening nyata)','BusTiket Demo','0000000000');
